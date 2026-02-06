@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xamone | One place. Every exam. Official only.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head> 
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-text">xam<span>one</span></span>
+                </div>
+                <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" data-page="doubts"><i class="fas fa-question-circle"></i> Doubt Clearance</a></li>
+                <li><a href="#" data-page="community"><i class="fas fa-users"></i> Community</a></li>
+                <li><a href="#" data-page="about"><i class="fas fa-info-circle"></i> About xamone</a></li>
+                <li><a href="#" data-page="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="#" data-page="admin" class="admin-only"><i class="fas fa-user-shield"></i> Admin Panel</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="loginBtn" class="btn btn-outline">Login</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="examSearch" placeholder="Search for exams (e.g. UPSC, JEE, SSC)...">
+                </div>
+                <div class="user-status" id="userStatus">
+                    <span class="badge guest-badge">Guest Access</span>
+                </div>
+            </header>
+
+            <!-- Home Section -->
+            <div id="homeSection">
+                <section class="hero-section">
+                    <h1>Find Your Next <span class="highlight">Success</span></h1>
+                    <p>One place. Every exam. Official only.</p>
+                </section>
+
+                <section class="exam-filters">
+                    <button class="filter-chip active">All Exams</button>
+                    <button class="filter-chip">Government</button>
+                    <button class="filter-chip">Entrance</button>
+                    <button class="filter-chip">Technical</button>
+                </section>
+
+                <section class="exam-grid" id="examGrid">
+                    <div class="loader">Loading exams...</div>
+                </section>
+            </div>
+
+            <!-- Admin Section -->
+            <div id="adminSection" class="hidden-section">
+                <section class="hero-section">
+                    <h1>Admin <span class="highlight">Dashboard</span></h1>
+                    <p>Post new exam notifications and official links.</p>
+                </section>
+
+                <form id="adminForm" class="admin-panel-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Exam Name</label>
+                            <input type="text" id="examName" required placeholder="e.g. UPSC CSE 2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Conducting Authority</label>
+                            <input type="text" id="examAuthority" placeholder="e.g. UPSC">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Eligibility</label>
+                        <textarea id="examEligibility" placeholder="Brief eligibility criteria..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" id="examStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Date</label>
+                            <input type="date" id="examLastDate">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Application Fee</label>
+                            <input type="text" id="examFee" placeholder="e.g. ₹100 for Gen/OBC">
+                        </div>
+                        <div class="form-group">
+                            <label>Official Link</label>
+                            <input type="url" id="examLink" required placeholder="https://official-website.gov.in">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Logo URL (Optional)</label>
+                        <input type="url" id="examLogo" placeholder="Direct link to logo image">
+                    </div>
+                    <div class="form-group">
+                        <label>Basic Requirements (Bullet points)</label>
+                        <textarea id="examRequirements"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Reference Books</label>
+                            <textarea id="examBooks"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Preparation Sources</label>
+                            <textarea id="examSources"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Add Exam Event</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Exam Detail Modal -->
+    <div id="examDetailModal" class="modal">
+        <div class="modal-content detail-modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="examDetailContent">
+                <!-- Detailed content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Login/Signup -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Register</button>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <form id="registerForm" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
